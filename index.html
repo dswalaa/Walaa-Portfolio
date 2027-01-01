@@ -47,6 +47,12 @@
     .exp-block { max-width: 620px; margin: 0 auto 34px; text-align: left; background: #221633; border: 1px solid #4a3266; border-radius: 16px; padding: 24px; }
     .exp-block h3 { color: #ffd6de; margin: 0 0 12px; font-size: 21px; }
     .exp-block ul { margin: 0; padding-left: 18px; color: #e8ddf2; font-size: 16px; line-height: 1.9; }
+    .edu-card { max-width: 680px; margin: 0 auto; text-align: left; background: linear-gradient(135deg, #2a1b3d, #221633); border: 1px solid #ff8fa3; border-radius: 18px; padding: 28px; }
+    .edu-card h3 { color: #ffd6de; margin: 0 0 6px; font-size: 24px; }
+    .edu-card .uni { color: #ff8fa3; font-weight: bold; margin: 0 0 16px; font-size: 16px; }
+    .edu-card p { font-size: 16px; }
+    .edu-card ul { margin: 0 0 16px; padding-left: 18px; color: #e8ddf2; font-size: 16px; line-height: 1.9; }
+    .edu-card .next { color: #ffb3c1; font-weight: bold; margin: 0; }
     .contact a, #copyBio { display: inline-block; margin: 6px; padding: 12px 26px; border-radius: 999px; background: #ff8fa3; color: #2a1020; font-weight: bold; text-decoration: none; border: none; font-size: 16px; cursor: pointer; transition: transform .3s ease; }
     .contact a:hover, #copyBio:hover { transform: translateY(-3px); }
     footer { padding: 30px 20px; color: #9d8fb3; font-size: 14px; }
@@ -138,8 +144,19 @@
     </div>
 
     <h2>Education</h2>
-    <p>Diploma in Data Science, University of Jeddah, 2023 to 2026.</p>
-    <p>Next milestone: Microsoft PL-300 Power BI Data Analyst certification.</p>
+    <div class="edu-card">
+      <h3>Diploma in Data Science</h3>
+      <p class="uni">University of Jeddah, 2023 to 2026</p>
+      <p>A well-rounded data science foundation covering the full data lifecycle:</p>
+      <ul>
+        <li>Data analysis and visualization</li>
+        <li>Machine learning and natural language processing</li>
+        <li>Databases, data management, and data quality</li>
+        <li>Business intelligence and reporting</li>
+      </ul>
+      <p>Core tools: Python, SQL, Power BI, Tableau, and Excel. Graduation project: sentiment analysis on 500,000+ Amazon reviews.</p>
+      <p class="next">Next milestone: Microsoft PL-300 Power BI Data Analyst certification.</p>
+    </div>
   </section>
 
   <section class="contact reveal" id="contact">
