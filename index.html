@@ -16,11 +16,16 @@
     .hero h1 { font-size: 48px; margin: 0 0 10px; }
     .hero .role { color: #ff8fa3; font-size: 22px; margin: 0 0 14px; }
     .hero .tagline { color: #cfc3dd; font-size: 17px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
-    section { padding: 50px 20px; max-width: 760px; margin: 0 auto; }
+    section { padding: 50px 20px; max-width: 860px; margin: 0 auto; }
     h2 { color: #ffb3c1; font-size: 30px; }
     section p { color: #e8ddf2; line-height: 1.8; font-size: 17px; }
     .skills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .skills span { background: #2a1b3d; border: 1px solid #ff8fa3; color: #f5eef8; padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; text-align: left; }
+    .card { background: #221633; border: 1px solid #4a3266; border-radius: 16px; padding: 22px; }
+    .card h3 { color: #ffd6de; margin: 0 0 10px; font-size: 20px; }
+    .card p { font-size: 15px; margin: 0 0 12px; }
+    .tag { display: inline-block; background: #ff8fa3; color: #2a1020; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -38,6 +43,32 @@
       <span>Power BI</span><span>Python</span><span>SQL</span><span>Excel</span>
       <span>Tableau</span><span>Machine Learning</span><span>NLP</span>
       <span>Sentiment Analysis</span><span>Data Quality</span><span>Data Visualization</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="card">
+        <span class="tag">Graduation Project</span>
+        <h3>Analyzing Amazon Fine Food Reviews</h3>
+        <p>Sentiment analysis on 500,000+ product reviews using Python, Pandas, NLP, and machine learning on Google Colab, classifying customer opinions and surfacing the patterns behind them.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Case Study</span>
+        <h3>Hospital Staff Account Audit</h3>
+        <p>Audited 14 staff account lists in a day and a half during cooperative training: correct numbers but misspelled names and hamza errors. Marked findings, reported to the supervisor, revoked access for transferred and ended files, and handled support tickets for access extensions and contact updates.</p>
+      </article>
+      <article class="card">
+        <span class="tag">In Progress</span>
+        <h3>Customer Churn Dashboard</h3>
+        <p>A Power BI dashboard answering who leaves, when, and what keeps customers, built alongside PL-300 certification preparation with data modeling, DAX measures, and written recommendations.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Demo</span>
+        <h3>Sales Dashboard Demo</h3>
+        <p>An Arabic RTL demo sales dashboard with clearly labelled sample data: overview KPIs, best-selling products, repeat customers, and a weekly report for prospective clients.</p>
+      </article>
     </div>
   </section>
 </body>
