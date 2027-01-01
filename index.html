@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Walaa Alhasan | Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #17101f;
+      background: radial-gradient(1000px 500px at 50% -100px, #3a2158 0%, #17101f 55%);
       color: #f5eef8;
-      font-family: Arial, sans-serif;
+      font-family: 'Inter', Arial, sans-serif;
       text-align: center;
     }
     nav {
@@ -22,40 +25,48 @@
     }
     nav a { color: #f5eef8; text-decoration: none; font-size: 15px; }
     nav a:hover { color: #ff8fa3; }
-    .hero { padding: 90px 20px 60px; }
-    .hero h1 { font-size: 48px; margin: 0 0 10px; }
-    .hero .role { color: #ff8fa3; font-size: 22px; margin: 0 0 14px; }
-    .hero .tagline { color: #cfc3dd; font-size: 17px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
-    section { padding: 50px 20px; max-width: 860px; margin: 0 auto; scroll-margin-top: 70px; }
-    h2 { color: #ffb3c1; font-size: 30px; }
-    section p { color: #e8ddf2; line-height: 1.8; font-size: 17px; }
+    .hero { padding: 100px 20px 70px; }
+    .hero .badge { display: inline-block; border: 1px solid #ff8fa3; color: #ffb3c1; padding: 6px 18px; border-radius: 999px; font-size: 14px; margin-bottom: 22px; }
+    .hero h1 { font-family: 'Poppins', Arial, sans-serif; font-size: 58px; font-weight: 800; margin: 0 0 10px; background: linear-gradient(90deg, #ffffff, #ffb3c1, #ff8fa3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .role { color: #ff8fa3; font-size: 23px; font-weight: 600; margin: 0 0 14px; }
+    .hero .tagline { color: #cfc3dd; font-size: 17px; max-width: 620px; margin: 0 auto; line-height: 1.8; }
+    .stats { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; margin-top: 44px; }
+    .stat b { display: block; font-family: 'Poppins', Arial, sans-serif; font-size: 34px; color: #ffb3c1; }
+    .stat span { color: #cfc3dd; font-size: 14px; }
+    section { padding: 60px 20px; max-width: 900px; margin: 0 auto; scroll-margin-top: 70px; }
+    h2 { font-family: 'Poppins', Arial, sans-serif; color: #ffb3c1; font-size: 32px; margin-bottom: 8px; }
+    h2::after { content: ''; display: block; width: 64px; height: 4px; margin: 12px auto 26px; border-radius: 999px; background: linear-gradient(90deg, #ff8fa3, #ffb3c1); }
+    section p { color: #e8ddf2; line-height: 1.9; font-size: 17px; max-width: 760px; margin: 0 auto 18px; }
+    .focus { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; text-align: left; margin-top: 26px; }
     .skills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .skills span { background: #2a1b3d; border: 1px solid #ff8fa3; color: #f5eef8; padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+    .skills span { background: #2a1b3d; border: 1px solid #ff8fa3; color: #f5eef8; padding: 8px 16px; border-radius: 999px; font-size: 15px; transition: transform .25s ease, background .25s ease; }
+    .skills span:hover { transform: translateY(-3px); background: #3a2158; }
     .bars { max-width: 520px; margin: 26px auto 0; text-align: left; }
     .bar-row { margin-bottom: 16px; }
     .bar-label { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; }
     .bar-label b { color: #ff8fa3; }
     .bar-track { background: #2a1b3d; border-radius: 999px; height: 12px; overflow: hidden; }
     .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff8fa3, #ffb3c1); border-radius: 999px; transition: width 1.2s ease; }
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; text-align: left; }
-    .card { background: #221633; border: 1px solid #4a3266; border-radius: 16px; padding: 22px; transition: transform .3s ease, border-color .3s ease; }
-    .card:hover { transform: translateY(-6px); border-color: #ff8fa3; }
-    .card h3 { color: #ffd6de; margin: 0 0 10px; font-size: 20px; }
-    .card p { font-size: 15px; margin: 0 0 12px; }
-    .card ul { margin: 0; padding-left: 18px; color: #e8ddf2; font-size: 15px; line-height: 1.8; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; text-align: left; }
+    .card { background: linear-gradient(160deg, #2a1b3d, #221633); border: 1px solid #4a3266; border-radius: 18px; padding: 26px; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .card:hover { transform: translateY(-6px); border-color: #ff8fa3; box-shadow: 0 14px 34px rgba(255,143,163,.18); }
+    .card h3 { color: #ffd6de; margin: 0 0 12px; font-size: 21px; }
+    .card p { font-size: 15.5px; margin: 0 0 14px; line-height: 1.85; }
+    .card ul { margin: 0; padding-left: 18px; color: #e8ddf2; font-size: 15px; line-height: 1.85; }
     .tag { display: inline-block; background: #ff8fa3; color: #2a1020; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
-    .exp-block { max-width: 620px; margin: 0 auto 34px; text-align: left; background: #221633; border: 1px solid #4a3266; border-radius: 16px; padding: 24px; }
+    .exp-block { max-width: 700px; margin: 0 auto 30px; text-align: left; background: linear-gradient(160deg, #2a1b3d, #221633); border: 1px solid #4a3266; border-radius: 18px; padding: 26px; }
     .exp-block h3 { color: #ffd6de; margin: 0 0 12px; font-size: 21px; }
-    .exp-block ul { margin: 0; padding-left: 18px; color: #e8ddf2; font-size: 16px; line-height: 1.9; }
-    .edu-card { max-width: 680px; margin: 0 auto; text-align: left; background: linear-gradient(135deg, #2a1b3d, #221633); border: 1px solid #ff8fa3; border-radius: 18px; padding: 28px; }
-    .edu-card h3 { color: #ffd6de; margin: 0 0 6px; font-size: 24px; }
+    .exp-block p { font-size: 15.5px; margin: 0 0 14px; }
+    .exp-block ul { margin: 0; padding-left: 18px; color: #e8ddf2; font-size: 15.5px; line-height: 1.9; }
+    .edu-card { max-width: 720px; margin: 0 auto; text-align: left; background: linear-gradient(135deg, #3a2158, #221633); border: 1px solid #ff8fa3; border-radius: 18px; padding: 30px; box-shadow: 0 14px 34px rgba(255,143,163,.14); }
+    .edu-card h3 { color: #ffd6de; margin: 0 0 6px; font-size: 25px; }
     .edu-card .uni { color: #ff8fa3; font-weight: bold; margin: 0 0 16px; font-size: 16px; }
-    .edu-card p { font-size: 16px; }
+    .edu-card p { font-size: 16px; margin: 0 0 16px; }
     .edu-card ul { margin: 0 0 16px; padding-left: 18px; color: #e8ddf2; font-size: 16px; line-height: 1.9; }
     .edu-card .next { color: #ffb3c1; font-weight: bold; margin: 0; }
-    .contact a, #copyBio { display: inline-block; margin: 6px; padding: 12px 26px; border-radius: 999px; background: #ff8fa3; color: #2a1020; font-weight: bold; text-decoration: none; border: none; font-size: 16px; cursor: pointer; transition: transform .3s ease; }
-    .contact a:hover, #copyBio:hover { transform: translateY(-3px); }
-    footer { padding: 30px 20px; color: #9d8fb3; font-size: 14px; }
+    .contact a, #copyBio { display: inline-block; margin: 6px; padding: 13px 28px; border-radius: 999px; background: linear-gradient(90deg, #ff8fa3, #ffb3c1); color: #2a1020; font-weight: bold; text-decoration: none; border: none; font-size: 16px; cursor: pointer; transition: transform .3s ease, box-shadow .3s ease; }
+    .contact a:hover, #copyBio:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(255,143,163,.3); }
+    footer { padding: 30px 20px; color: #9d8fb3; font-size: 14px; border-top: 1px solid #4a3266; }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
   </style>
@@ -70,15 +81,39 @@
   </nav>
 
   <section class="hero reveal">
+    <span class="badge">Jeddah, Saudi Arabia</span>
     <h1>Walaa Alhasan</h1>
     <p class="role">Data Analyst | Fresh Graduate in Data Science</p>
-    <p class="tagline">Turning data into clear decisions with Power BI, Python, and machine learning. Based in Jeddah, Saudi Arabia.</p>
+    <p class="tagline">I help teams see their data clearly. With Power BI dashboards, Python analysis, and machine learning, I turn raw numbers and customer words into answers that support faster, better decisions.</p>
+    <div class="stats">
+      <div class="stat"><b>500K+</b><span>Reviews analyzed</span></div>
+      <div class="stat"><b>14</b><span>Account lists audited</span></div>
+      <div class="stat"><b>1.5</b><span>Days to complete the audit</span></div>
+      <div class="stat"><b>0</b><span>Referral backlog</span></div>
+    </div>
   </section>
 
   <section class="reveal" id="about">
     <h2>About Me</h2>
-    <p id="bio">Fresh Data Science graduate from the University of Jeddah, focused on business-facing data analysis: dashboards, reporting, and data quality. I turn raw data into clear answers that help teams decide faster.</p>
+    <p id="bio">Data Science graduate from the University of Jeddah with a well-rounded academic foundation across the full data lifecycle: data analysis and visualization, machine learning and natural language processing, databases and data management, and business intelligence. As an analyst, I focus on the business question behind the numbers, turning raw data into clear dashboards, trusted reports, and decisions teams can act on. I am excellent in Power BI, Python, and SQL, and I bring a consulting mindset to every dataset: understand the problem first, then let the data answer it.</p>
     <button id="copyBio">Copy Bio</button>
+    <div class="focus">
+      <article class="card">
+        <span class="tag">Focus</span>
+        <h3>Business Intelligence</h3>
+        <p>Dashboards and reports in Power BI, Tableau, and Excel that answer business questions at a glance, built around the decisions managers actually make.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Focus</span>
+        <h3>Machine Learning & NLP</h3>
+        <p>Sentiment analysis and text classification with Python, turning thousands of customer words into measurable insight about what people love and what frustrates them.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Focus</span>
+        <h3>Data Quality</h3>
+        <p>Auditing records, permissions, and accuracy so teams can trust the data behind every decision, catching the small errors that quietly break reports.</p>
+      </article>
+    </div>
     <h2 id="skills">Skills</h2>
     <div class="skills">
       <span>Power BI</span><span>Python</span><span>SQL</span><span>Excel</span>
@@ -96,26 +131,29 @@
 
   <section class="reveal" id="projects">
     <h2>Projects</h2>
+    <p>Two pieces of real work: one academic, one from the field. Both show how I approach data, from half a million customer reviews to the accuracy of a single staff record.</p>
     <div class="projects">
       <article class="card">
         <span class="tag">Graduation Project</span>
         <h3>Analyzing Amazon Fine Food Reviews</h3>
+        <p>For my graduation project, I analyzed more than 500,000 Amazon product reviews to understand what customers really feel, beyond the star rating. Using Python and Pandas on Google Colab, I cleaned and prepared the text, then applied natural language processing and machine learning models to classify each review's sentiment and surface the patterns behind positive and negative opinions.</p>
         <ul>
-          <li>500,000+ product reviews analyzed</li>
-          <li>Sentiment analysis with NLP and machine learning</li>
-          <li>Python and Pandas on Google Colab</li>
-          <li>Classified customer opinions and surfaced the patterns behind them</li>
+          <li>500,000+ product reviews analyzed end to end</li>
+          <li>Text cleaning and preparation with Python and Pandas</li>
+          <li>Sentiment classification with NLP and machine learning</li>
+          <li>Findings on what drives customer satisfaction and complaints</li>
         </ul>
       </article>
       <article class="card">
         <span class="tag">Case Study</span>
         <h3>Hospital Staff Account Audit</h3>
+        <p>During cooperative training, I was asked to review staff account lists whose data had accumulated over time. In a day and a half, I audited 14 lists and found a subtle pattern: phone numbers were correct, but names carried spelling errors, including binary names recorded instead of surnames and hamza mistakes that break search and matching.</p>
         <ul>
           <li>Audited 14 staff account lists in a day and a half</li>
-          <li>Found correct numbers with misspelled names and hamza errors</li>
-          <li>Marked findings and reported them to the supervisor</li>
+          <li>Marked every finding by hand and reported to the supervisor</li>
           <li>Revoked access for transferred staff and ended files</li>
-          <li>Handled support tickets for access extensions and contact updates</li>
+          <li>Handled support tickets for access extensions on contract renewal</li>
+          <li>Updated contact details on staff request</li>
         </ul>
       </article>
     </div>
@@ -124,20 +162,24 @@
   <section class="reveal" id="experience">
     <h2>Experience</h2>
     <p><strong>Cooperative Training, Al-Thaghr Hospital, Jeddah (Oct to Dec 2025)</strong></p>
+    <p>Three months inside a working hospital, split between information technology and medical coordination. Both rotations ran on data accuracy, confidentiality, and same-day completion.</p>
 
     <div class="exp-block">
       <h3>IT Support</h3>
+      <p>In the IT department, I supported medical staff accounts on the Oasis system and learned how access control and data quality protect a hospital's daily operations.</p>
       <ul>
-        <li>Handled staff support tickets</li>
+        <li>Handled staff support tickets from request to resolution</li>
         <li>Created and updated medical staff accounts on the Oasis system</li>
-        <li>Audited account data, permissions, and active status</li>
+        <li>Audited account data, permissions, spelling, numbers, and active status</li>
+        <li>Extended access dates when contracts were renewed</li>
       </ul>
     </div>
 
     <div class="exp-block">
       <h3>Medical Coordination</h3>
+      <p>In medical coordination, I received patients and recorded their referral details in the Ehalati system, including the required staff, department, and receiving doctors, always on the same day.</p>
       <ul>
-        <li>Received patients and recorded their details</li>
+        <li>Received patients and recorded their details accurately</li>
         <li>Entered referral data into the Ehalati system the same day</li>
         <li>Kept zero backlog while handling confidential patient data</li>
       </ul>
@@ -147,7 +189,7 @@
     <div class="edu-card">
       <h3>Diploma in Data Science</h3>
       <p class="uni">University of Jeddah, 2023 to 2026</p>
-      <p>A well-rounded data science foundation covering the full data lifecycle:</p>
+      <p>A well-rounded data science foundation covering the full data lifecycle, structured around analysis, modeling, and the systems that hold data:</p>
       <ul>
         <li>Data analysis and visualization</li>
         <li>Machine learning and natural language processing</li>
@@ -161,7 +203,7 @@
 
   <section class="contact reveal" id="contact">
     <h2>Contact</h2>
-    <p>Open to data roles in Jeddah. The fastest way to reach me:</p>
+    <p>I am open to data roles in Jeddah, in data analysis, business intelligence, and data quality. If you are building a team that values accurate data and clear reporting, I would love to hear from you.</p>
     <a href="mailto:Ds.Walaa9@gmail.com">Email Me</a>
     <a href="https://www.linkedin.com/in/ds-walaa" target="_blank">LinkedIn</a>
   </section>
