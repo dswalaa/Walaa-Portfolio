@@ -12,11 +12,21 @@
       font-family: Arial, sans-serif;
       text-align: center;
     }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(23,16,31,.92);
+      backdrop-filter: blur(8px);
+      padding: 14px 20px;
+      display: flex; justify-content: center; gap: 26px; flex-wrap: wrap;
+      border-bottom: 1px solid #4a3266;
+    }
+    nav a { color: #f5eef8; text-decoration: none; font-size: 15px; }
+    nav a:hover { color: #ff8fa3; }
     .hero { padding: 90px 20px 60px; }
     .hero h1 { font-size: 48px; margin: 0 0 10px; }
     .hero .role { color: #ff8fa3; font-size: 22px; margin: 0 0 14px; }
     .hero .tagline { color: #cfc3dd; font-size: 17px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
-    section { padding: 50px 20px; max-width: 860px; margin: 0 auto; }
+    section { padding: 50px 20px; max-width: 860px; margin: 0 auto; scroll-margin-top: 70px; }
     h2 { color: #ffb3c1; font-size: 30px; }
     section p { color: #e8ddf2; line-height: 1.8; font-size: 17px; }
     .skills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -33,24 +43,33 @@
     .card h3 { color: #ffd6de; margin: 0 0 10px; font-size: 20px; }
     .card p { font-size: 15px; margin: 0 0 12px; }
     .tag { display: inline-block; background: #ff8fa3; color: #2a1020; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
-    .contact a { display: inline-block; margin: 6px; padding: 12px 26px; border-radius: 999px; background: #ff8fa3; color: #2a1020; font-weight: bold; text-decoration: none; transition: transform .3s ease; }
-    .contact a:hover { transform: translateY(-3px); }
+    .contact a, #copyBio { display: inline-block; margin: 6px; padding: 12px 26px; border-radius: 999px; background: #ff8fa3; color: #2a1020; font-weight: bold; text-decoration: none; border: none; font-size: 16px; cursor: pointer; transition: transform .3s ease; }
+    .contact a:hover, #copyBio:hover { transform: translateY(-3px); }
     footer { padding: 30px 20px; color: #9d8fb3; font-size: 14px; }
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
   <section class="hero reveal">
     <h1>Walaa Alhasan</h1>
     <p class="role">Data Analyst | Fresh Graduate in Data Science</p>
     <p class="tagline">Turning data into clear decisions with Power BI, Python, and machine learning. Based in Jeddah, Saudi Arabia.</p>
   </section>
 
-  <section class="reveal">
+  <section class="reveal" id="about">
     <h2>About Me</h2>
-    <p>Fresh Data Science graduate from the University of Jeddah, focused on business-facing data analysis: dashboards, reporting, and data quality. I turn raw data into clear answers that help teams decide faster.</p>
-    <h2>Skills</h2>
+    <p id="bio">Fresh Data Science graduate from the University of Jeddah, focused on business-facing data analysis: dashboards, reporting, and data quality. I turn raw data into clear answers that help teams decide faster.</p>
+    <button id="copyBio">Copy Bio</button>
+    <h2 id="skills">Skills</h2>
     <div class="skills">
       <span>Power BI</span><span>Python</span><span>SQL</span><span>Excel</span>
       <span>Tableau</span><span>Machine Learning</span><span>NLP</span>
@@ -65,7 +84,7 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <section class="reveal" id="projects">
     <h2>Projects</h2>
     <div class="projects">
       <article class="card">
@@ -81,7 +100,7 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <section class="reveal" id="experience">
     <h2>Experience</h2>
     <p><strong>Cooperative Training, Al-Thaghr Hospital, Jeddah (Oct to Dec 2025)</strong></p>
     <p>IT Support: handled support tickets, created and updated medical staff accounts on the Oasis system, and audited account data, permissions, and active status. Medical Coordination: received patients and entered their data and referral details into the Ehalati system the same day with no backlog, handling confidential patient data.</p>
@@ -89,7 +108,7 @@
     <p>Diploma in Data Science, University of Jeddah, 2023 to 2026. Next milestone: Microsoft PL-300 Power BI Data Analyst certification.</p>
   </section>
 
-  <section class="contact reveal">
+  <section class="contact reveal" id="contact">
     <h2>Contact</h2>
     <p>Open to data roles in Jeddah. The fastest way to reach me:</p>
     <a href="mailto:Ds.Walaa9@gmail.com">Email Me</a>
@@ -110,6 +129,12 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('copyBio').addEventListener('click', async function () {
+      await navigator.clipboard.writeText(document.getElementById('bio').innerText);
+      this.textContent = 'Copied ✓';
+      setTimeout(() => this.textContent = 'Copy Bio', 2000);
+    });
   </script>
 </body>
 </html>
