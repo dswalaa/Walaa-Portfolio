@@ -21,23 +21,33 @@
     section p { color: #e8ddf2; line-height: 1.8; font-size: 17px; }
     .skills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
     .skills span { background: #2a1b3d; border: 1px solid #ff8fa3; color: #f5eef8; padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+    .bars { max-width: 520px; margin: 26px auto 0; text-align: left; }
+    .bar-row { margin-bottom: 16px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; }
+    .bar-label b { color: #ff8fa3; }
+    .bar-track { background: #2a1b3d; border-radius: 999px; height: 12px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #ff8fa3, #ffb3c1); border-radius: 999px; transition: width 1.2s ease; }
     .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; text-align: left; }
-    .card { background: #221633; border: 1px solid #4a3266; border-radius: 16px; padding: 22px; }
+    .card { background: #221633; border: 1px solid #4a3266; border-radius: 16px; padding: 22px; transition: transform .3s ease, border-color .3s ease; }
+    .card:hover { transform: translateY(-6px); border-color: #ff8fa3; }
     .card h3 { color: #ffd6de; margin: 0 0 10px; font-size: 20px; }
     .card p { font-size: 15px; margin: 0 0 12px; }
     .tag { display: inline-block; background: #ff8fa3; color: #2a1020; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
-    .contact a { display: inline-block; margin: 6px; padding: 12px 26px; border-radius: 999px; background: #ff8fa3; color: #2a1020; font-weight: bold; text-decoration: none; }
+    .contact a { display: inline-block; margin: 6px; padding: 12px 26px; border-radius: 999px; background: #ff8fa3; color: #2a1020; font-weight: bold; text-decoration: none; transition: transform .3s ease; }
+    .contact a:hover { transform: translateY(-3px); }
     footer { padding: 30px 20px; color: #9d8fb3; font-size: 14px; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
-  <section class="hero">
+  <section class="hero reveal">
     <h1>Walaa Alhasan</h1>
     <p class="role">Data Analyst | Fresh Graduate in Data Science</p>
     <p class="tagline">Turning data into clear decisions with Power BI, Python, and machine learning. Based in Jeddah, Saudi Arabia.</p>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>About Me</h2>
     <p>Fresh Data Science graduate from the University of Jeddah, focused on business-facing data analysis: dashboards, reporting, and data quality. I turn raw data into clear answers that help teams decide faster.</p>
     <h2>Skills</h2>
@@ -46,9 +56,16 @@
       <span>Tableau</span><span>Machine Learning</span><span>NLP</span>
       <span>Sentiment Analysis</span><span>Data Quality</span><span>Data Visualization</span>
     </div>
+    <div class="bars">
+      <div class="bar-row"><div class="bar-label"><span>Power BI</span><b>Excellent</b></div><div class="bar-track"><div class="bar-fill" data-w="96"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Python</span><b>Excellent</b></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Machine Learning & NLP</span><b>Excellent</b></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>SQL</span><b>Excellent</b></div><div class="bar-track"><div class="bar-fill" data-w="96"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>Data Quality</span><b>Excellent</b></div><div class="bar-track"><div class="bar-fill" data-w="96"></div></div></div>
+    </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>Projects</h2>
     <div class="projects">
       <article class="card">
@@ -64,7 +81,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>Experience</h2>
     <p><strong>Cooperative Training, Al-Thaghr Hospital, Jeddah (Oct to Dec 2025)</strong></p>
     <p>IT Support: handled support tickets, created and updated medical staff accounts on the Oasis system, and audited account data, permissions, and active status. Medical Coordination: received patients and entered their data and referral details into the Ehalati system the same day with no backlog, handling confidential patient data.</p>
@@ -72,7 +89,7 @@
     <p>Diploma in Data Science, University of Jeddah, 2023 to 2026. Next milestone: Microsoft PL-300 Power BI Data Analyst certification.</p>
   </section>
 
-  <section class="contact">
+  <section class="contact reveal">
     <h2>Contact</h2>
     <p>Open to data roles in Jeddah. The fastest way to reach me:</p>
     <a href="mailto:Ds.Walaa9@gmail.com">Email Me</a>
@@ -80,5 +97,19 @@
   </section>
 
   <footer>Walaa Alhasan, Jeddah, Saudi Arabia</footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.w + '%';
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
